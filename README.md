@@ -6,19 +6,19 @@ A responsive web-based weather application that displays real-time weather infor
 
 🚀 Features
 
-* Search weather by city name
-* Displays temperature, humidity and weather conditions
-* Real-time weather updates
-* Simple and responsive user interface
+- Search weather by city name
+- Displays temperature, humidity and weather conditions
+- Real-time weather updates
+- Simple and responsive user interface
 
 ---
 
 🛠️ Tech Stack
 
-* HTML
-* CSS
-* JavaScript
-* OpenWeather API
+- HTML
+- CSS
+- JavaScript
+- OpenWeather API
 
 ---
 
@@ -30,7 +30,7 @@ OpenWeather API for fetching live weather data.
 
 📌 Future Improvements
 
-* Auto location detection
-* 5-day weather forecast
-* Dark mode
-* Better UI design
+- Auto location detection
+- 5-day weather forecast
+- Dark mode
+- Better UI design
