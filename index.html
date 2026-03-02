@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 50px;
+    border-radius: 15px;
+    text-align: center;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.container h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 14px;
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.result {
+    margin-top: 30px;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.result h3 {
+    font-size: 26px;
+}
+
+.error {
+    color: red;
+    font-size: 18px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Weather App</h2>
+
+    <input type="text" id="location" placeholder="Enter City">
+    <br>
+
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="result">
+        <h3 id="city"></h3>
+        <p id="temp"></p>
+        <p id="condition"></p>
+        <p id="error" class="error"></p>
+    </div>
+</div>
+
+<script>
+
+async function getWeather() {
+    const location =
+        document.getElementById("location").value.trim();
+
+    if(location === ""){
+        document.getElementById("error").innerText =
+        "Please enter a city";
+        return;
+    }
+
+    const apiKey = "b97858ebc9a24e4fbf964924260203";
+
+    const url =
+`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(location)}&aqi=yes`;
+
+    document.getElementById("error").innerText = "";
+
+    try {
+
+        const response = await fetch(url);
+
+        if(!response.ok)
+            throw new Error("City not found");
+
+        const data = await response.json();
+
+        document.getElementById("city").innerText =
+            data.location.name + ", " +
+            data.location.country;
+
+        document.getElementById("temp").innerText =
+            "Temperature: " +
+            data.current.temp_c + " °C";
+
+        document.getElementById("condition").innerText =
+            data.current.condition.text +
+            " (Updated: " +
+            data.current.last_updated + ")";
+
+    }
+    catch(error){
+        document.getElementById("error").innerText =
+        "Invalid city or network error";
+    }
+}
+
+document
+.getElementById("location")
+.addEventListener("keypress", function(e){
+    if(e.key === "Enter")
+        getWeather();
+});
+
+</script>
+
+</body>
+</html>
